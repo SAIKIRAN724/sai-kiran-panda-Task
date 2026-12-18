@@ -1,0 +1,31 @@
+# Step 1: Verify Kubernetes cluster
+kubectl get nodes
+kubectl get deployments
+kubectl get pods
+
+# Step 2: Create Deployment
+vi nginx-deploy.yaml
+kubectl apply -f nginx-deploy.yaml
+kubectl get deployments
+kubectl get deployment nginx -o wide
+kubectl rollout history deployment/nginx
+kubectl get pods
+
+# Step 3: Scale Deployment from 1 to 3 replicas
+kubectl scale deployment nginx --replicas 3
+kubectl get deployment nginx -o wide
+kubectl get pods
+kubectl rollout history deployment nginx
+
+# Step 4: Update Nginx image from 1.26 to 1.27
+kubectl set image deployment nginx nginx=nginx:1.27
+kubectl get deployment nginx -o wide
+kubectl get nodes
+kubectl get pods
+kubectl rollout history deployment nginx
+
+# Step 5: Rollback to the original image
+kubectl rollout undo deployment nginx --to-revision=1
+kubectl rollout history deployment/nginx
+kubectl get deployment -o wide
+
